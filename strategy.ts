@@ -79,11 +79,19 @@ export interface Params {
 }
 
 // The settings main.ts trades with. Entry, exit and sizing are the values
-// that proved out on the sibling sprint's dev window (net -0.073 SOL, 122
-// round trips, 45 coins, 1.24% max drawdown, guardrails met); the probe
-// targets are retuned for this competition's 6-hour final window and its
-// 20-coin guardrail — just above the minimum, so probing costs as little
-// as the rules allow.
+// that proved out on the sibling sprint's dev window; the probe targets
+// are retuned for this competition's 6-hour final window and its 20-coin
+// guardrail — just above the minimum, so probing costs as little as the
+// rules allow. Evidence: this build's dev net is +0.0002 SOL (32 round
+// trips, 27 coins, 0.72% max drawdown, L1 reproduced); its 12-copy stress
+// median is -0.09 SOL with 11 of 12 copies losing, so the dev figure is a
+// lucky draw and the entry is honestly a near-zero lottery ticket, not an
+// edge — but the prize needs net > 0 SOL, so the upside tail (a +100%
+// double on a 0.05 SOL stake) is what the entry is playing for, and the
+// small stakes keep the downside tiny. A stricter entry bar was tried and
+// graded worse on dev (-0.0595 SOL, same 32 round trips — the probe target
+// pins total activity, so it only swapped which coins were picked), so it
+// was reverted.
 export const DEFAULT_PARAMS: Params = {
   window: 40,
   minNetSol: 0.75,
